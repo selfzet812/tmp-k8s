@@ -15,4 +15,4 @@ resources:
 images:
 - name: ghcr.io/selfzet812/testdjng
   newName: ghcr.io/selfzet812/testdjng
-  newTag: sha-e07ac41
+  newTag: sha-99f72b4
