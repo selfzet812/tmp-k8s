@@ -1,14 +1,18 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-    - namespace.yaml
-    - configmap.yaml
-    - external-secret.yaml
-    - postgres-pv.yaml
-    - postgres-pvc.yaml
-    - postgres-service.yaml
-    - postgres-statefulset.yaml
-    - migration-job.yaml
-    - deployment.yaml
-    - service.yaml
-    - ingress.yaml
+- namespace.yaml
+- configmap.yaml
+- external-secret.yaml
+- postgres-pv.yaml
+- postgres-pvc.yaml
+- postgres-service.yaml
+- postgres-statefulset.yaml
+- migration-job.yaml
+- deployment.yaml
+- service.yaml
+- ingress.yaml
+images:
+- name: ghcr.io/selfzet812/testdjng
+  newName: ghcr.io/selfzet812/testdjng
+  newTag: sha-e07ac41
