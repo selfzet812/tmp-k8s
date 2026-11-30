@@ -114,9 +114,7 @@ helm install traefik traefik/traefik \
   --namespace traefik --create-namespace \
   --set service.spec.type=NodePort \
   --set ports.web.nodePort=30080 \
-  --set ports.websecure.nodePort=30443 \
-  --set providers.kubernetesIngress.publishedService.enabled=false \
-  --set providers.kubernetesIngress.ingressEndpoint.ip=<ПУБЛИЧНЫЙ_IP_НОДЫ>
+  --set ports.websecure.nodePort=30443
 ```
 
 ---
@@ -140,3 +138,4 @@ kubectl get externalsecret,secret -n devops-project
 
 # Проверить статус БД, миграции, подов приложения и ингресса:
 kubectl get pods,pvc,svc,ingress -n devops-project -o wide
+```
