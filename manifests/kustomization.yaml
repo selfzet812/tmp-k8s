@@ -3,7 +3,7 @@ kind: Kustomization
 resources:
     - namespace.yaml
     - configmap.yaml
-    - secret.yaml
+    - external-secret.yaml
     - postgres-pv.yaml
     - postgres-pvc.yaml
     - postgres-service.yaml
