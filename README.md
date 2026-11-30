@@ -46,10 +46,10 @@
 | **`0`** | `postgres-pvc.yaml` | `PersistentVolumeClaim` (`postgres-pvc-01`) | Запрос тома `1Gi` с жёсткой привязкой по селектору метки `app.kubernetes.io/name: postgres-pv-01`. |
 | **`0`** | `postgres-service.yaml` | `Service` (`headless-service-postgres`) | Headless-сервис (`clusterIP: None`) на порт `5432` для стабильного DNS-имени пода БД. |
 | **`0`** | `postgres-statefulset.yaml` | `StatefulSet` (`postgres`) | СУБД `postgres:18` под непривилегированным UID/GID `999:999` с жёстким `nodeAffinity`. |
+| **`0`** | `service.yaml` | `Service` (`service-app`) | Внутренний `ClusterIP` (`80 -> 8000`) перед подами `my-app` (без аннотации, создаётся на базовой волне `0`). |
+| **`0`** | `ingress.yaml` | `Ingress` (`app-ingress`) | Входной маршрут для контроллера **Traefik** (`ingressClassName: traefik`, базовая волна `0`). |
 | **`1`** | `migration-job.yaml` | `Job` (`migration-jb`) | Одноразовый хук миграций (`python manage.py migrate --noinput`). Стартует только после готовности БД, старый Job пересоздаётся политикой `BeforeHookCreation`. |
-| **`2`** | `deployment.yaml` | `Deployment` (`my-app`) | 2 реплики Gunicorn (`maxUnavailable: 0`, `maxSurge: 1`), `livenessProbe` / `readinessProbe` на порт `8000`. Обновляется только после успешного завершения миграций. |
-| **`2`** | `service.yaml` | `Service` (`service-app`) | Внутренний `ClusterIP` (`80 -> 8000`) перед подами `my-app`. |
-| **`2`** | `ingress.yaml` | `Ingress` (`app-ingress`) | Входной маршрут для контроллера **Traefik** (`ingressClassName: traefik`). |
+| **`2`** | `deployment.yaml` | `Deployment` (`my-app`) | 2 реплики Gunicorn (`maxUnavailable: 0`, `maxSurge: 1`), `livenessProbe` / `readinessProbe` на порт `8000`. Обновляется строго последним — после успешного завершения миграций. |
 | — | `kustomization.yaml` | `Kustomization` | Оглавление всех 11 ресурсов и точка автоматической подмены тега образа (`images.newTag`) для `Argo CD Image Updater`. |
 
 ---
