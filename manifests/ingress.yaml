@@ -4,7 +4,7 @@ metadata:
   name: app-ingress
   namespace: devops-project
 spec:
-  ingressClassName: nginx
+  ingressClassName: traefik
   rules:
     - http:
         paths:
